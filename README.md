@@ -1,50 +1,88 @@
-# Welcome to your Expo app 👋
+# 📝 To-Do List App (React Native)
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+## Overview
 
-## Get started
+This is a modern, mobile-first **To-Do List application** built with **React Native (Expo)**.  
+The app focuses on clean UI, intuitive task management, and scalable architecture.
 
-1. Install dependencies
+This project was developed as part of a **technical exercise** provided by **AAIR Labs**.  
+After completing the core requirements, the exercise was **not submitted** due to concerns regarding the legitimacy and communication process around the task.  
+The repository is preserved **strictly for learning and portfolio purposes**.
 
-   ```bash
-   npm install
-   ```
+---
 
-2. Start the app
+## ✨ Features
 
-   ```bash
-   npx expo start
-   ```
+### Core Task Management
+- Create new tasks
+- Mark tasks as completed or active
+- Delete tasks
+- View task lists in real time
 
-In the output, you'll find options to open the app in a
+### Filtering & Organization
+- **All** tasks
+- **Active** tasks
+- **Completed** tasks
+- **Overdue** tasks
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+### UI / UX
+- Clean, modern task cards
+- Visual completion indicator
+- Progress summary card
+- Floating Action Button (FAB) for task creation
+- Empty-state UI when no tasks exist
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+### Technical Highlights
+- Functional components with React Hooks
+- TypeScript for type safety
+- Modular and reusable UI components
+- Designed for future persistence & API integration
 
-## Get a fresh project
+---
 
-When you're ready, run:
+## 🎤 Voice Input (Planned)
+
+The original exercise requested:
+- Voice input triggered by the Floating Action Button
+- Speech-to-text using OpenAI or a similar API
+- Natural language task parsing  
+  _(e.g. “Buy groceries and call mom” → two tasks)_
+
+⚠️ This feature was **partially explored but not finalized**, as the exercise was discontinued before submission.
+
+---
+
+## 🛠 Tech Stack
+
+- **React Native**
+- **Expo Router**
+- **TypeScript**
+- **React Native Paper**
+- **Expo Linear Gradient**
+- **Expo Vector Icons**
+- **AsyncStorage** (prepared for future use)
+
+---
+
+## 📱 App Screens
+
+- Home (Task List)
+- Add Task (Modal)
+- Task Progress Overview
+- Empty State
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+- Node.js (LTS recommended)
+- Expo CLI
+- Android Emulator or physical device (Expo Go / Dev Build)
+
+### Installation
 
 ```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+git clone https://github.com/your-username/match-mate.git
+cd match-mate
+npm install
