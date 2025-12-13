@@ -1,14 +1,14 @@
 import { FlatList, StyleSheet, TouchableOpacity, View } from 'react-native';
 
-import { ThemedView } from '@/components/themed-view';
 import BottomStat from '@/components/ui/BottomStat';
 import { ProgressBar } from '@/components/ui/progressBar';
+import TaskItem from '@/components/ui/taskItem';
 import FontAwesome6 from '@expo/vector-icons/FontAwesome6';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Link } from 'expo-router';
 import { useState } from 'react';
 import { Text, TextInput } from 'react-native-paper';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 interface TodolistType {
     id: number;
     title: string;
@@ -23,18 +23,71 @@ export default function HomeScreen() {
     const [activeFilter, setActiveFilter] = useState('All')
     const filterList = ['All', 'Active', 'Completed', 'Overdue']
 
-    const todoList: TodolistType[] = [
-        // {
-        //     id: 21,
-        //     title: 'Title',
-        //     description: 'This is the description for the todo.',
-        //     dueDate: 'Tomorrow',
-        //     isCompleted: false
-        // }
-    ]
+    const [todoList, setTodoList] = useState<TodolistType[]>([
+        {
+            id: 21,
+            title: 'Titjksdfle',
+            description: 'This is the description for the todo.',
+            dueDate: 'Tomorrow',
+            isCompleted: false,
+        },
+        {
+            id: 22,
+            title: 'Titsjkdfle',
+            description: 'This is the description for the todo.',
+            dueDate: 'Tomorrow',
+            isCompleted: false,
+        },
+        {
+            id: 222,
+            title: 'Titsjkdfle',
+            description: 'This is the description for the todo.',
+            dueDate: 'Tomorrow',
+            isCompleted: false,
+        },
+        {
+            id: 2202,
+            title: 'Titsjkdfle',
+            description: 'This is the description for the todo.',
+            dueDate: 'Tomorrow',
+            isCompleted: false,
+        },
+        {
+            id: 82,
+            title: 'Titsjkdfle',
+            description: 'This is the description for the todo.',
+            dueDate: 'Tomorrow',
+            isCompleted: false,
+        },
+        {
+            id: 892,
+            title: '*(*(*(',
+            description: 'This is the description for the todo.',
+            dueDate: 'Tomorrow',
+            isCompleted: false,
+        },
+    ]);
+
+    const handleToggle = (id: number) => {
+        setTodoList(prev =>
+            prev.map(todo =>
+                todo.id === id
+                    ? { ...todo, isCompleted: !todo.isCompleted }
+                    : todo
+            )
+        );
+    };
+
+    const handleDelete = (id: number) => {
+        setTodoList(prev => prev.filter(todo => todo.id !== id));
+    };
+
+    const insets = useSafeAreaInsets();
+
+
 
     return (
-        <ThemedView style={{ height: '100%' }}>
+        <View style={{ height: '100%', backgroundColor: '#f9fafb' }}>
             <SafeAreaView style={{ paddingVertical: 16, paddingHorizontal: 20 }} >
                 <View style={styles.container}>
                     <LinearGradient
@@ -110,13 +163,36 @@ export default function HomeScreen() {
 
                 <View>
 
-                    {todoList.length ?
-                        // <FlatList
-                        //     data={todoList}
-                        //     keyExtractor={(item) => item.id.toString()}
+                    {todoList.length ? (
+                        // <SafeAreaView>
 
-                        // />
-                        <Text>Hello</Text>
+                        <FlatList
+                            data={todoList}
+                            keyExtractor={(item) => item.id.toString()}
+                            showsVerticalScrollIndicator={true}
+                            scrollEnabled
+                            renderItem={
+                                ({ item }) => (
+                                    <TaskItem
+                                        title={item.title}
+                                        description={item.description
+                                        }
+                                        dueDate={item.dueDate}
+                                        isCompleted={item.isCompleted}
+                                        onToggleComplete={() => handleToggle(item.id)}
+                                        onDelete={() => handleDelete(item.id)}
+
+                                    />
+                                )}
+                            contentContainerStyle={{
+                                paddingTop: 20,
+                                paddingBottom: insets.bottom + 550,
+                                // backgroundColor: 'red'
+                            }}
+                        />
+                        // </SafeAreaView>
+
+                    )
                         :
                         <View style={{ display: 'flex', alignItems: 'center', marginTop: 60 }}>
                             <View style={styles.iconWrapper}>
@@ -132,7 +208,7 @@ export default function HomeScreen() {
 
                     }
                 </View>
-            </SafeAreaView>
+            </SafeAreaView >
             <Link href="/modal" asChild>
                 <TouchableOpacity style={styles.fab}>
                     <FontAwesome6 name="plus" size={22} color="#ffffff" />
@@ -140,7 +216,7 @@ export default function HomeScreen() {
             </Link>
 
 
-        </ThemedView>
+        </View >
     );
 }
 
